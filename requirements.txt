@@ -1,0 +1,4 @@
+-e .[demo]
+pytest>=8,<10
+httpx>=0.28,<1.0
+build>=1.2

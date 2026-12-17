@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "api_gateway"
+version = "0.1.0"
+description = "FastAPI request validation, authentication, rate limiting and async dispatch"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "starlette>=0.37.2",
+]
+
+[project.optional-dependencies]
+demo = ["uvicorn>=0.32,<1.0", "python-dotenv>=1.0,<2.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/api_gateway"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/api_gateway", "/README.md", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "examples"]
